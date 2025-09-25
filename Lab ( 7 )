@@ -1,0 +1,411 @@
+#Day 7 - Lab
+# (1) Library Management System
+
+class Book:
+    total_books = 0  # Class variable
+
+    def __init__(self, title, author, isbn):
+        self.title = title
+        self.author = author
+        self.isbn = isbn
+        Book.total_books += 1
+
+    def __str__(self):  # Simulated method overloading
+        return f"'{self.title}' by {self.author} (ISBN: {self.isbn})"
+
+    @classmethod
+    def get_total_books(cls):
+        return cls.total_books
+
+    @staticmethod
+    def is_valid_isbn(isbn):
+        return isinstance(isbn, str) and len(isbn) == 13
+
+class Author:
+    total_authors = 0  # Class variable
+
+    def __init__(self, name, birthdate):
+        self.name = name
+        self.birthdate = birthdate
+        self.books = []
+        Author.total_authors += 1
+
+    def add_book(self, book):
+        if isinstance(book, Book):
+            self.books.append(book)
+
+    def __str__(self):
+        return f"{self.name} (Born: {self.birthdate})"
+
+    @classmethod
+    def get_total_authors(cls):
+        return cls.total_authors
+
+class Library:
+    total_libraries = 0  # Class variable
+
+    def __init__(self):
+        self.books = []
+        self.authors = []
+        Library.total_libraries += 1
+
+    def add_book(self, book):
+        if isinstance(book, Book):
+            self.books.append(book)
+
+    def add_author(self, author):
+        if isinstance(author, Author):
+            self.authors.append(author)
+
+    def display_books(self):
+        print("Books in Library:")
+        for book in self.books:
+            print("-", book)
+
+    def display_authors(self):
+        print("Authors in Library:")
+        for author in self.authors:
+            print("-", author)
+
+    @classmethod
+    def get_total_libraries(cls):
+        return cls.total_libraries
+
+    @staticmethod
+    def welcome_message():
+        print(" Welcome to the Library Management System!")
+
+# Create authors
+author1 = Author("J.K. Rowling", "1965-07-31")
+author2 = Author("George Orwell", "1903-06-25")
+
+# Create books
+book1 = Book("Harry Potter", author1.name, "1234567890123")
+book2 = Book("1984", author2.name, "9876543210987")
+
+# Add books to authors
+author1.add_book(book1)
+author2.add_book(book2)
+
+# Create library
+lib = Library()
+lib.add_author(author1)
+lib.add_author(author2)
+lib.add_book(book1)
+lib.add_book(book2)
+
+# Display info
+Library.welcome_message()
+lib.display_books()
+lib.display_authors()
+
+# Show totals
+print("Total Books:", Book.get_total_books())
+print("Total Authors:", Author.get_total_authors())
+print("Total Libraries:", Library.get_total_libraries())
+
+ Welcome to the Library Management System!
+Books in Library:
+- 'Harry Potter' by J.K. Rowling (ISBN: 1234567890123)
+- '1984' by George Orwell (ISBN: 9876543210987)
+Authors in Library:
+- J.K. Rowling (Born: 1965-07-31)
+- George Orwell (Born: 1903-06-25)
+Total Books: 4
+Total Authors: 4
+Total Libraries: 1
+
+# (2) Initialization
+class Book:
+    total_books = 0  # Class variable
+
+    def __init__(self, title, author, isbn):
+        self.title = title
+        self.author = author
+        self.isbn = isbn
+        Book.total_books += 1  # Increment when new book is created
+
+class Author:
+    total_authors = 0  # Class variable
+
+    def __init__(self, name, birthdate):
+        self.name = name
+        self.birthdate = birthdate
+        self.books = []  # List of Book instances
+        Author.total_authors += 1  # Increment when new author is created
+
+class Library:
+    total_libraries = 0  # Class variable
+
+    def __init__(self):
+        self.books = []    # List of Book instances
+        self.authors = []  # List of Author instances
+        Library.total_libraries += 1  # Increment when new library is created
+
+# (3) Instance Methods
+class Book:
+    total_books = 0
+
+    def __init__(self, title, author, isbn):
+        self.title = title
+        self.author = author
+        self.isbn = isbn
+        Book.total_books += 1
+
+    def update_title(self, new_title):
+        self.title = new_title
+        print(f"Title updated to: {self.title}")
+
+    def update_author(self, new_author):
+        self.author = new_author
+        print(f"Author updated to: {self.author}")
+
+    def __str__(self):
+        return f"'{self.title}' by {self.author} (ISBN: {self.isbn})"
+
+class Author:
+    total_authors = 0
+
+    def __init__(self, name, birthdate):
+        self.name = name
+        self.birthdate = birthdate
+        self.books = []
+        Author.total_authors += 1
+
+    def add_book(self, book):
+        if isinstance(book, Book):
+            self.books.append(book)
+            print(f"Book '{book.title}' added to author {self.name}.")
+
+    def remove_book(self, isbn):
+        for book in self.books:
+            if book.isbn == isbn:
+                self.books.remove(book)
+                print(f"Book with ISBN {isbn} removed from author {self.name}.")
+                return
+        print("Book not found in author's list.")
+
+class Library:
+    total_libraries = 0
+
+    def __init__(self):
+        self.books = []
+        self.authors = []
+        Library.total_libraries += 1
+
+    def add_book(self, book):
+        if isinstance(book, Book):
+            self.books.append(book)
+            print(f"Book '{book.title}' added to library.")
+
+    def remove_book(self, isbn):
+        for book in self.books:
+            if book.isbn == isbn:
+                self.books.remove(book)
+                print(f"Book with ISBN {isbn} removed from library.")
+                return
+        print("Book not found in library.")
+
+    def list_books(self):
+        print("Books in Library:")
+        if not self.books:
+            print("No books available.")
+        for book in self.books:
+            print("-", book)
+
+# Create author and book
+author1 = Author("Suraj", "2000-01-01")
+book1 = Book("Python Mastery", author1.name, "1111111111111")
+
+# Add book to author
+author1.add_book(book1)
+
+# Update book title
+book1.update_title("Advanced Python")
+
+# Create library and add book
+lib = Library()
+lib.add_book(book1)
+
+# List books
+lib.list_books()
+
+# Remove book by ISBN
+lib.remove_book("1111111111111")
+
+# List again
+lib.list_books()
+
+Book 'Python Mastery' added to author Suraj.
+Title updated to: Advanced Python
+Book 'Advanced Python' added to library.
+Books in Library:
+- 'Advanced Python' by Suraj (ISBN: 1111111111111)
+Book with ISBN 1111111111111 removed from library.
+Books in Library:
+No books available.
+
+# (4) Method Overloading (Simulated)
+class Book:
+    total_books = 0
+
+    def __init__(self, title, author, isbn):
+        self.title = title
+        self.author = author
+        self.isbn = isbn
+        Book.total_books += 1
+
+    def display_info(self, user_type="reader"):
+        if user_type.lower() == "librarian":
+            print(f"Title : {self.title}")
+            print(f"Author : {self.author}")
+            print(f"ISBN   : {self.isbn}")
+        elif user_type.lower() == "reader":
+            print(f"'{self.title}' by {self.author}")
+        else:
+            print("Invalid user type. Use 'librarian' or 'reader'.")
+
+    def __str__(self):
+        return f"'{self.title}' by {self.author} (ISBN: {self.isbn})"
+
+book1 = Book("Python Mastery", "Suraj", "1111111111111")
+
+# Display for reader
+book1.display_info("reader")
+
+# Display for librarian
+book1.display_info("librarian")
+
+# Invalid type
+book1.display_info("guest")
+
+'Python Mastery' by Suraj
+Title : Python Mastery
+Author : Suraj
+ISBN   : 1111111111111
+Invalid user type. Use 'librarian' or 'reader'.
+
+# (5) Static Methods
+class Product:
+    @staticmethod
+    def product_info():
+        print("Products are items available for purchase in the system.")
+        print("Each product has a name, price, and unique ID.")
+
+class Customer:
+    @staticmethod
+    def customer_info():
+        print("Customers are users who buy products.")
+        print("Each customer has a name, contact details, and purchase history.")
+
+class Order:
+    @staticmethod
+    def order_info():
+        print("Orders represent transactions between customers and products.")
+        print("Each order includes product details, quantity, and total amount.")
+
+Product.product_info()
+Customer.customer_info()
+Order.order_info()
+
+Products are items available for purchase in the system.
+Each product has a name, price, and unique ID.
+Customers are users who buy products.
+Each customer has a name, contact details, and purchase history.
+Orders represent transactions between customers and products.
+Each order includes product details, quantity, and total amount.
+
+# (6) Class Methods
+class Product:
+    total_products = 0
+
+    def __init__(self, name, price):
+        self.name = name
+        self.price = price
+        Product.total_products += 1
+
+    @classmethod
+    def get_total_products(cls):
+        return cls.total_products
+
+class Customer:
+    total_customers = 0
+
+    def __init__(self, name, contact):
+        self.name = name
+        self.contact = contact
+        Customer.total_customers += 1
+
+    @classmethod
+    def get_customer_count(cls):
+        return cls.total_customers
+
+class Order:
+    total_orders = 0
+
+    def __init__(self, customer, product, quantity):
+        self.customer = customer
+        self.product = product
+        self.quantity = quantity
+        Order.total_orders += 1
+
+    @classmethod
+    def get_order_count(cls):
+        return cls.total_orders
+
+# Create Products
+p1 = Product("Laptop", 50000)
+p2 = Product("Mouse", 500)
+
+# Create Customers
+c1 = Customer("Suraj", "9876543210")
+c2 = Customer("Ravi", "9123456789")
+
+# Create Orders
+o1 = Order(c1, p1, 1)
+o2 = Order(c2, p2, 2)
+
+# Display Totals
+print("Total Products:", Product.get_total_products())
+print("Total Customers:", Customer.get_customer_count())
+print("Total Orders:", Order.get_order_count())
+
+Total Products: 18
+Total Customers: 16
+Total Orders: 18
+
+# Instructions
+# Create Products
+p1 = Product("Laptop", 50000)
+p2 = Product("Mouse", 500)
+p3 = Product("Keyboard", 1500)
+
+# Create Customers
+c1 = Customer("Suraj", "9876543210")
+c2 = Customer("Ravi", "9123456789")
+
+# Create Orders
+o1 = Order(c1, p1, 1)
+o2 = Order(c2, p2, 2)
+o3 = Order(c1, p3, 1)
+
+# Simulated method overriding (display product details differently)
+def display_product_details(product, user_type="customer"):
+    if user_type == "admin":
+        print(f"Product: {product.name}, Price: ₹{product.price}")
+    else:
+        print(f"{product.name} - ₹{product.price}")
+
+display_product_details(p1, "admin")
+display_product_details(p2, "customer")
+
+# Class method calls
+print("Total Products:", Product.get_total_products())
+print("Total Customers:", Customer.get_customer_count())
+print("Total Orders:", Order.get_order_count())
+
+Product: Laptop, Price: ₹50000
+Mouse - ₹500
+Total Products: 30
+Total Customers: 24
+Total Orders: 30
